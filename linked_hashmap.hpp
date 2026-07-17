@@ -175,14 +175,14 @@ public:
 	 */
 	class const_iterator;
 	class iterator {
-	private:
+	public:
+		// Make members public for easier access
 		Node* node;
 		const linked_hashmap* map;
 		
 		friend class linked_hashmap;
 		friend class const_iterator;
 		
-	public:
 		using difference_type = std::ptrdiff_t;
 		using value_type = typename linked_hashmap::value_type;
 		using pointer = value_type*;
@@ -247,13 +247,12 @@ public:
 	};
  
 	class const_iterator {
-	private:
+	public:
 		Node* node;
 		const linked_hashmap* map;
 		
 		friend class linked_hashmap;
 		
-	public:
 		using difference_type = std::ptrdiff_t;
 		using value_type = typename linked_hashmap::value_type;
 		using pointer = const value_type*;
@@ -428,6 +427,7 @@ public:
 	}
  
 	void erase(iterator pos) {
+		// Validate iterator
 		if (pos == end() || pos.node == nullptr || pos.node == tail) {
 			throw invalid_iterator();
 		}
